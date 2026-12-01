@@ -1,0 +1,18 @@
+{
+  "name": "aura-web",
+  "version": "1.0.0",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "bgutils-js": "^4.0.3",
+    "jsdom": "^31.0.1",
+    "youtubei.js": "^18.3.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

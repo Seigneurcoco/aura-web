@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aura">
+  <title>Aura Music</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><h1 id="title">Accueil</h1></header>
+  <main id="view"></main>
+
+  <div id="mini" class="mini glass" hidden>
+    <img id="mini-art" alt="">
+    <div class="mini-text"><b id="mini-title"></b><span id="mini-artist"></span></div>
+    <button id="mini-like" class="icon" aria-label="J'aime"></button>
+    <button id="mini-play" class="icon" aria-label="Lecture"></button>
+    <div class="mini-progress"><i id="mini-bar"></i></div>
+  </div>
+
+  <nav class="tabs glass">
+    <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+    <a href="#/search" data-tab="search"><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.4 4.4 1.4-1.4-4.4-4.4A6.5 6.5 0 0 0 10.5 4zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>Rechercher</a>
+    <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24"><path d="M6 3h12v2H6zM4 7h16v2H4zm-1 4h18v10H3z"/></svg>Bibliothèque</a>
+  </nav>
+
+  <section id="player" class="player" hidden>
+    <div class="player-bg" id="player-bg"></div>
+    <div class="player-inner">
+      <div class="player-top">
+        <button class="icon" id="player-close" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span>En cours de lecture</span>
+        <button class="icon" id="player-queue" aria-label="File d'attente"><svg viewBox="0 0 24 24"><path d="M4 6h12M4 12h12M4 18h8m6-3v6l4-3z"/></svg></button>
+      </div>
+      <img id="player-art" class="player-art" alt="">
+      <div class="player-meta">
+        <div><b id="player-title"></b><a id="player-artist"></a></div>
+        <button class="icon round" id="player-like" aria-label="J'aime"></button>
+      </div>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
+      <div class="times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+      <div class="controls">
+        <button class="icon" id="shuffle" aria-label="Aléatoire"><svg viewBox="0 0 24 24"><path d="M16 4h4v4M20 4l-7 7M4 20l6-6m6 6h4v-4m0 4-6-6M4 4l5 5"/></svg></button>
+        <button class="icon big" id="prev" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5 9 12l10 7z"/></svg></button>
+        <button class="play-btn" id="play" aria-label="Lecture"></button>
+        <button class="icon big" id="next" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l10 7-10 7z"/></svg></button>
+        <button class="icon" id="repeat" aria-label="Répéter"><svg viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3m13-3v2a4 4 0 0 1-4 4H4"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="sheet-scrim" class="scrim" hidden></div>
+  <div id="sheet" class="sheet glass" hidden></div>
+  <div id="toast" class="toast glass" hidden></div>
+  <audio id="audio" preload="auto"></audio>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
